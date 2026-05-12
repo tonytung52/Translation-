@@ -1,0 +1,178 @@
+# Translation-
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="同步翻譯">
+    
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTAiIGZpbGw9IiMxYTFkMmUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEyIiBvcGFjaXR5PSIwLjMiLz48dGV4dCB4PSI1MCUiIHk9IjU2JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiPuWHvzwvdGV4dD48L3N2Zz4=">
+
+    <title>🌐 同步翻譯 - 閩南語 ⇄ 中文</title>
+    
+    <style>
+        :root {
+            --bg-color: #0d0f17;
+            --card-bg: #1a1d2e;
+            --accent-red: #d94352;
+            --accent-blue: #2d3b5e;
+            --text-main: #ffffff;
+            --text-secondary: #a0a0b0;
+            --border-color: #3d4b6e;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color); color: var(--text-main);
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+            padding: env(safe-area-inset-top) 16px 40px 16px;
+        }
+
+        .app-container { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 16px; }
+
+        .header { text-align: center; margin: 15px 0; }
+        .app-title { font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .app-subtitle { font-size: 14px; color: var(--text-secondary); margin-top: 5px; }
+
+        .swap-btn {
+            background: var(--accent-blue); border: none; color: white; padding: 15px;
+            border-radius: 12px; width: 100%; font-size: 18px; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: center; gap: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .mic-btn {
+            background: linear-gradient(180deg, #2d3b5e 0%, #1a1d2e 100%);
+            border: 1px solid var(--border-color); color: white; padding: 16px;
+            border-radius: 12px; width: 100%; cursor: pointer; font-size: 16px;
+        }
+
+        .card { background-color: var(--card-bg); border-radius: 18px; padding: 18px; position: relative; }
+        .card-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; font-weight: 700; text-transform: uppercase; }
+
+        textarea {
+            width: 100%; background: transparent; border: none; color: white;
+            font-size: 20px; line-height: 1.5; resize: none; outline: none; min-height: 130px; font-family: inherit;
+        }
+
+        .char-count { font-size: 12px; color: var(--text-secondary); text-align: right; }
+
+        .button-group { display: flex; gap: 12px; justify-content: flex-end; }
+        .btn { padding: 12px 30px; border-radius: 10px; border: none; font-weight: 700; font-size: 16px; cursor: pointer; }
+        .btn-clear { background-color: #333645; color: white; }
+        .btn-translate { background-color: var(--accent-red); color: white; }
+
+        .result-box { font-size: 20px; min-height: 60px; line-height: 1.5; margin-bottom: 10px; }
+        .placeholder { color: #4a4d61; }
+
+        .tts-btn {
+            background: #333645; border: none; color: white; padding: 10px 18px;
+            border-radius: 20px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        }
+
+        .recording { animation: pulse 1.5s infinite; background: #4a1d2e !important; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 67, 82, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(217, 67, 82, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 67, 82, 0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <div class="app-title">🌐 同步翻譯</div>
+        <div class="app-subtitle" id="mode-desc">閩南語 ⇄ 中文</div>
+    </div>
+
+    <button class="swap-btn" onclick="toggleLang()">
+        <span id="label-from">閩南語</span> ⇄ <span id="label-to">中文</span>
+    </button>
+
+    <button class="mic-btn" id="mic-btn" onclick="startMic()">🎤 點擊說話</button>
+
+    <div class="card">
+        <div class="card-label" id="input-label">源語言：閩南語</div>
+        <textarea id="source-text" placeholder="輸入文字或用語音說話..." oninput="updateCount()"></textarea>
+        <div class="char-count"><span id="char-num">0</span> / 500</div>
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-clear" onclick="clearContent()">清除</button>
+        <button class="btn btn-translate" onclick="runTranslate()">翻譯</button>
+    </div>
+
+    <div class="card">
+        <div class="card-label" id="output-label">翻譯結果：中文</div>
+        <div id="target-text" class="result-box placeholder">翻譯結果會顯示在這裡</div>
+        <button id="tts-btn" class="tts-btn" style="display:none;" onclick="speak()">🔊 朗讀翻譯</button>
+    </div>
+</div>
+
+<script>
+    let isMinnanToChinese = true;
+
+    function toggleLang() {
+        isMinnanToChinese = !isMinnanToChinese;
+        document.getElementById('label-from').innerText = isMinnanToChinese ? "閩南語" : "中文";
+        document.getElementById('label-to').innerText = isMinnanToChinese ? "中文" : "閩南語";
+        document.getElementById('input-label').innerText = isMinnanToChinese ? "源語言：閩南語" : "源語言：中文";
+        document.getElementById('output-label').innerText = isMinnanToChinese ? "翻譯結果：中文" : "翻譯結果：閩南語";
+        document.getElementById('mode-desc').innerText = isMinnanToChinese ? "閩南語 ⇄ 中文" : "中文 ⇄ 閩南語";
+        clearContent();
+    }
+
+    function updateCount() {
+        document.getElementById('char-num').innerText = document.getElementById('source-text').value.length;
+    }
+
+    function clearContent() {
+        document.getElementById('source-text').value = "";
+        const target = document.getElementById('target-text');
+        target.innerText = "翻譯結果會顯示在這裡";
+        target.classList.add('placeholder');
+        document.getElementById('tts-btn').style.display = "none";
+        updateCount();
+    }
+
+    function runTranslate() {
+        const input = document.getElementById('source-text').value.trim();
+        if(!input) return;
+
+        const target = document.getElementById('target-text');
+        target.classList.remove('placeholder');
+        target.innerText = "翻譯中...";
+
+        setTimeout(() => {
+            // 這裡模擬翻譯邏輯
+            target.innerText = isMinnanToChinese ? `（中文翻譯）${input}` : `（閩南語語音模擬）${input}`;
+            document.getElementById('tts-btn').style.display = "inline-flex";
+        }, 600);
+    }
+
+    function startMic() {
+        const btn = document.getElementById('mic-btn');
+        btn.classList.add('recording');
+        btn.innerText = "🛑 正在聆聽...";
+        setTimeout(() => {
+            btn.classList.remove('recording');
+            btn.innerText = "🎤 點擊說話";
+        }, 2500);
+    }
+
+    function speak() {
+        const text = document.getElementById('target-text').innerText;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'zh-TW'; // 預設使用台灣繁體中文語音
+        window.speechSynthesis.speak(msg);
+    }
+</script>
+
+</body>
+</html>
